@@ -1,0 +1,10 @@
+<!-- Incluso da ogni post: definita qui, .docname legge il titolo del post e non quello della home. -->
+
+.function {post}
+    date:
+    .container classname:{post-nav}
+        [← Tutti i post](/)
+
+    # .docname
+
+    *.date*

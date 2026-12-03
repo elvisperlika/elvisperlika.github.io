@@ -1,0 +1,15 @@
+.docname {Elvis Perlika}
+.include {setup.qd}
+
+# .docname
+
+Benvenuto nel mio blog.
+
+## Post
+
+.foreach {.listfiles {blog} directories:{no} pattern:{.*\.qd} sortby:{name} order:{descending}}
+    path:
+    .container classname:{post-preview}
+        .include {.path} sandbox:{subdocument}
+
+    .subdocument {.path} label:{Leggi tutto →}

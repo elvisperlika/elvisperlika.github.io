@@ -1,0 +1,8 @@
+.doctype {plain}
+.doclang {Italian}
+.docauthor {Elvis Perlika}
+.docdescription {Il blog di Elvis Perlika.}
+.theme {paperwhite} layout:{latex}
+.htmloptions baseurl:{https://elvisperlika.github.io}
+
+.read {style.css}::css
