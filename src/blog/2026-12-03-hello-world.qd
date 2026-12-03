@@ -1,0 +1,9 @@
+.docname {Hello, world!}
+.include {../post.qd}
+.post date:{December 3, 2026}
+
+This is the first post on this blog, I created this post to share my thoughts about software, AI, business and everything that for me is interesting.
+
+The side task of this blog is to learn writing better in order to contrast a bit the trend of generating everything with AI. Maybe, it's for me, a way to not feel totally replacable from a machine.
+
+All this website is built with [Quarkdown](https://quarkdown.com), an amazing project of a friend that inspired me on creating this blog. I suggest you to take a look on it!
