@@ -1,15 +1,57 @@
 .docname {Elvis Perlika}
 .include {setup.qd}
 
-# .docname
+.html {<script src="/home-toc.js" defer></script>}
 
-Benvenuto nel mio blog.
+.container classname:{site-header}
+    # .docname
 
-## Post
+I'm Elvis, a software and AI engineer currenly finishing my Master Degree in University of Bologna and currently working on my thesis in Sierre (Switzerland) as a Research Intern for an AI Lab.
+
+My passion for the technology started when I was 10 with the first computer at home. The love for software, instead, started during the high school and it increased exponentially during my Bachlor and my Master.
+
+I love meeting new people and try to learn everytime something new from them :).
+
+## Projects
+
+
+
+.container classname:{projects}
+    - **[Tack](https://github.com/elvisperlika/tack)** .text {Swift} classname:{lang}
+
+      Attach postit to folders and apps of your Mac.
+
+    - **[Skalamon](https://github.com/elvisperlika/skalamon)** .text {Scala} classname:{lang}
+
+      Pokémon combat system clone.
+
+    - **[YAHR](https://github.com/elvisperlika/YAHR)** .text {Python} classname:{lang}
+
+      Yet Another HR (A2A-MAS) that will find your next Job.
+
+    - **[Gotion](https://github.com/Bending-Forks/gotion)** .text {TypeScript, Go, JavaScript} classname:{lang}
+
+      Self hosted Notion clone.
+
+    - **[ByTrail](https://github.com/g-mainardi/by-trail)** .text {Vue, TypeScript} classname:{lang}
+
+      Explore. Plan. Share. ByTrail is a full-stack web application designed for the hiking community to discover bivouacs, plan routes, and share real-time updates on mountain conditions.
+
+## Experience
+
+## Let's connect
+
+.container classname:{contacts}
+    [in/elvisperlika](https://linkedin.com/in/elvis-perlika) [github/elvisperlika](https://github.com/elvisperlika) [x/elvis29_](https://x.com/elvis29_) [elvisperlika29@gmail.com](mailto:elvisperlika29@gmail.com)
+
+## Blog
 
 .foreach {.listfiles {blog} directories:{no} pattern:{.*\.qd} sortby:{name} order:{descending}}
     path:
-    .container classname:{post-preview}
-        .include {.path} sandbox:{subdocument}
+    .container classname:{post-item}
+        .container classname:{post-preview}
+            .preview {yes}
+            .include {.path} sandbox:{subdocument}
+            .preview {no}
 
-    .subdocument {.path} label:{Leggi tutto →}
+        .subdocument {.path} label:{Read more}

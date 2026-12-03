@@ -1,10 +1,17 @@
 <!-- Incluso da ogni post: definita qui, .docname legge il titolo del post e non quello della home. -->
+<!-- Il CSS non passa dalla home ai post, quindi ogni post importa di nuovo il tema. -->
+.css
+    @import url("/theme.css");
 
 .function {post}
     date:
     .container classname:{post-nav}
-        [← Tutti i post](/)
+        [All posts](/)
 
-    # .docname
+    .if {.preview}
+        ### .docname
 
-    *.date*
+    .ifnot {.preview}
+        # .docname
+
+    .date::text classname:{post-date}

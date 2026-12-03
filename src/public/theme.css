@@ -1,0 +1,371 @@
+/* Tema "Filo", palette verde calda (muschio, salvia e foglia su bianco caldo), solo chiara.
+   Il filo verde è l'unico elemento decorativo: sottolinea i link e corre sotto i titoli.
+   Le regole usano solo i colori "semantici" qui sotto (--bg, --text, ...).
+   La versione blu con i colori del logo (navy #052854, ghiaccio #79CCFE) usava gli stessi nomi. */
+
+@import url("https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=JetBrains+Mono:wght@400;600&display=swap");
+
+:root:root {
+    --bg: #FAF9F4;
+    --text: #2A2F24;
+    --heading: #2E4A2A;
+    --link: #2E4A2A;
+    --muted: #676B57;
+    --accent: #9CBF62;
+    --on-accent: #1B2A14;
+    --wash: #EEF2E3;
+    --card-border: #D9E2C4;
+    --focus: #2E4A2A;
+    --code-keyword: #2E4A2A;
+    --code-string: #7A561C;
+
+    --qd-background-color: var(--bg);
+    --qd-main-color: var(--text);
+    --qd-heading-color: var(--heading);
+    --qd-link-color: var(--link);
+    --qd-primary-color: var(--heading);
+    --qd-main-font: "Literata", Georgia, serif;
+    --qd-heading-font: "Sora", system-ui, sans-serif;
+    --qd-code-font: "JetBrains Mono", ui-monospace, monospace;
+    --qd-main-font-size: 1.125rem;
+    --qd-line-height: 1.7;
+    --qd-content-width: 44rem;
+    --qd-heading-margin: 2.2em 0 0.7em 0;
+    --qd-paragraph-vertical-margin: 1.1em;
+    --qd-code-span-font-size: 0.85em;
+    --qd-quote-background-color: transparent;
+}
+
+/* Quarkdown giustifica il testo di default: sul web, con colonne strette, meglio allineato a sinistra. */
+.quarkdown.quarkdown-plain {
+    --qd-horizontal-alignment-local: start;
+    --qd-horizontal-alignment-list-items: start;
+}
+
+::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+/* Titoli */
+
+.quarkdown main :is(h1, h2, h3, h4) {
+    font-family: var(--qd-heading-font);
+    color: var(--heading);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+}
+
+.quarkdown main h1 {
+    font-size: 2.6rem;
+    margin: 0 0 0.4em 0;
+}
+
+.quarkdown main h2 {
+    font-size: 2rem;
+}
+
+.quarkdown main h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+/* Il filo sotto il titolo dei post: una linea verde continua e ferma. */
+.quarkdown main > h1::after {
+    content: "";
+    display: block;
+    height: 3px;
+    margin-top: 0.45em;
+    border-radius: 3px;
+    background: var(--accent);
+}
+
+/* Link: il testo resta del colore dei titoli, il filo verde fa da sottolineatura. */
+
+.quarkdown main a {
+    color: var(--link);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.22em;
+    transition: text-decoration-color 0.15s;
+}
+
+.quarkdown main a:hover {
+    text-decoration-color: var(--link);
+}
+
+.quarkdown a:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+/* Codice */
+
+.quarkdown main :not(pre) > code {
+    background: var(--wash);
+    color: var(--heading);
+    padding: 0.1em 0.3em;
+    border-radius: 4px;
+}
+
+.quarkdown main .codespan-content {
+    margin: 0;
+}
+
+.quarkdown main pre {
+    background: var(--wash) !important;
+    border: none !important;
+    border-left: 3px solid var(--accent) !important;
+    border-radius: 0 6px 6px 0;
+}
+
+.quarkdown main blockquote {
+    border-left: 3px solid var(--accent);
+    padding: 0.1em 0 0.1em 1.2em;
+    color: var(--muted);
+    font-style: italic;
+}
+
+.quarkdown main :is(a, h1, h2, h3, h4) {
+    hyphens: manual;
+}
+
+/* Evidenziazione del codice con la stessa palette (sostituisce i colori di highlight.js). */
+.quarkdown main pre code,
+.quarkdown main pre [class*="hljs-"] {
+    color: var(--text);
+}
+
+.quarkdown main pre :is(.hljs-keyword, .hljs-built_in, .hljs-type, .hljs-meta) {
+    color: var(--code-keyword);
+    font-weight: 600;
+}
+
+.quarkdown main pre :is(.hljs-string, .hljs-number, .hljs-literal, .hljs-title, .hljs-attr, .hljs-symbol, .hljs-variable, .hljs-regexp, .hljs-section) {
+    color: var(--code-string);
+}
+
+.quarkdown main pre :is(.hljs-comment, .hljs-quote) {
+    color: var(--muted);
+    font-style: italic;
+}
+
+/* Post: link di ritorno e data */
+
+.post-nav {
+    font-size: 0.9rem;
+    margin-bottom: 2.5rem;
+}
+
+.quarkdown main .post-nav a {
+    color: var(--muted);
+}
+
+.post-date {
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+/* Esperienze e progetti: un elenco semplice, senza card. Sulla stessa riga il nome (ruolo e azienda, o progetto) e un dettaglio piccolo (date, o linguaggi principali); sotto la descrizione. */
+
+:is(.experience, .projects) ul {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    list-style: none;
+    padding: 0 !important;
+    margin: 0;
+}
+
+.quarkdown.quarkdown main :is(.experience, .projects) li {
+    margin: 0 !important;
+}
+
+.quarkdown.quarkdown main :is(.experience, .projects) li > p {
+    margin: 0 !important;
+}
+
+.quarkdown.quarkdown main :is(.experience, .projects) li > p + p {
+    margin-top: 0.25rem !important;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.55;
+}
+
+.quarkdown main :is(.experience, .projects) strong {
+    font-family: var(--qd-heading-font);
+    font-weight: 600;
+    font-size: 1.05rem;
+}
+
+/* Le date delle esperienze vanno sotto il ruolo. Con una sola esperienza Quarkdown non crea i paragrafi e la descrizione resta testo sciolto dentro <li>: per questo lo stile della descrizione sta anche su <li>, e il nome ha il suo colore. */
+.quarkdown main .experience li {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.55;
+}
+
+.quarkdown main .experience strong {
+    color: var(--heading);
+}
+
+.quarkdown main .experience .when {
+    display: block;
+    margin: 0.15rem 0 0.3rem;
+}
+
+:is(.experience .when, .projects .lang) {
+    margin-left: 0.6em;
+    color: var(--muted);
+    font-family: var(--qd-heading-font);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* Post: card grandi come un articolo di giornale, larghe quanto la colonna. Titolo in serif, data piccola e l'inizio del post con il capolettera, quattro righe che finiscono con i puntini.
+   Bordo tenue, al passaggio del mouse si colora leggermente lo sfondo. Tutta la card è cliccabile. */
+
+.quarkdown.quarkdown main .post-item {
+    position: relative;
+    display: block !important;
+    margin: 0 !important;
+    padding: 2.25rem 2.5rem 2rem;
+    background: var(--bg);
+    border: 1.5px solid var(--card-border);
+    transition: background-color 0.15s;
+}
+
+.quarkdown.quarkdown main .post-item + .post-item {
+    margin-top: 1.75rem !important;
+}
+
+.quarkdown.quarkdown main .post-item:hover {
+    background: var(--wash);
+}
+
+.quarkdown.quarkdown main .post-item:focus-within {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+}
+
+/* Il link al post (quello che Quarkdown chiama "Read more") copre tutta la card e il suo testo non si vede. */
+.quarkdown main .post-item > a {
+    position: absolute;
+    inset: 0;
+    font-size: 0;
+}
+
+.quarkdown main .post-item > a:focus-visible {
+    outline: none;
+}
+
+/* Gli altri link dentro la card restano cliccabili sopra il link esteso. */
+.quarkdown main .post-preview a {
+    position: relative;
+    z-index: 1;
+}
+
+/* Nell'anteprima solo titolo, data e primo paragrafo, in cui post-excerpt.js mette il testo di tutto il post. */
+
+.post-preview {
+    display: block !important;
+}
+
+.post-preview .post-nav,
+.post-preview > :not(h3:first-of-type, .post-date, p:nth-of-type(1)) {
+    display: none !important;
+}
+
+.quarkdown.quarkdown main .post-preview > h3:first-of-type {
+    margin: 0 0 0.6rem 0;
+    font-family: var(--qd-main-font);
+    font-size: 2.1rem;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+}
+
+.quarkdown main .post-preview .post-date {
+    font-family: var(--qd-heading-font);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* Selettori rinforzati: Quarkdown mette un margine !important tra paragrafi consecutivi. */
+.quarkdown.quarkdown main .post-preview > p {
+    margin: 0 0 0.5em 0 !important;
+}
+
+.quarkdown.quarkdown main .post-preview > p:nth-of-type(1) {
+    margin-top: 1.25rem !important;
+}
+
+/* Al massimo quattro righe. Il taglio con i puntini alla fine della quarta lo fa post-excerpt.js; senza JavaScript il paragrafo si ferma alla quarta riga senza puntini.
+   Niente -webkit-line-clamp, che farebbe i puntini da solo: in Safari spegne il capolettera. */
+.post-preview > p:nth-of-type(1) {
+    max-height: 4lh;
+    overflow: hidden;
+}
+
+/* Capolettera alto due righe, fatto con un float: initial-letter in alcune versioni di Chrome non spostava la seconda riga e il capolettera finiva sopra il testo. */
+.post-preview > p:nth-of-type(1)::first-letter {
+    float: left;
+    margin: 0.06em 0.1em 0 0;
+    font-size: 3.5em;
+    line-height: 0.8;
+    font-weight: 600;
+    color: var(--heading);
+}
+
+@media (max-width: 640px) {
+    :root:root { --qd-main-font-size: 1.0625rem; }
+    .quarkdown main h1 { font-size: 2rem; }
+    .quarkdown.quarkdown main .post-item { padding: 1.5rem 1.25rem 1.35rem; }
+    .quarkdown.quarkdown main .post-preview > h3:first-of-type { font-size: 1.65rem; }
+}
+
+/* Testata della home: alta, con il nome in basso. */
+
+.site-header {
+    display: flex !important;
+    align-items: flex-end;
+    /* Con i 2rem sopra la pagina e lo spazio sotto il nome fa 42.5vh. */
+    min-height: calc(42.5vh - 5.5rem);
+    padding-bottom: 3.5rem;
+    margin: 0 0 3rem 0 !important;
+}
+
+.quarkdown.quarkdown main .site-header h1 {
+    margin: 0;
+    font-size: clamp(2.6rem, 7vw, 4.75rem);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+}
+
+/* Contatti: una griglia due per due larga quanto la colonna, su mobile una colonna. */
+/* I container di Quarkdown sono larghi quanto il contenuto: questo deve occupare tutta la colonna. */
+.quarkdown.quarkdown main .contacts {
+    display: block !important;
+}
+
+.quarkdown.quarkdown main .contacts p {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    /* Ogni link resta largo quanto il suo testo, così la sottolineatura non si allunga sulla casella. */
+    justify-items: start;
+    gap: 0.5rem 2.5rem;
+    margin: 0;
+    font-family: var(--qd-heading-font);
+    font-size: 1.05rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+    .quarkdown.quarkdown main .contacts p {
+        grid-template-columns: 1fr;
+    }
+}

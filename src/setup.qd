@@ -1,8 +1,12 @@
 .doctype {plain}
-.doclang {Italian}
+.doclang {English}
 .docauthor {Elvis Perlika}
-.docdescription {Il blog di Elvis Perlika.}
-.theme {paperwhite} layout:{latex}
+.docdescription {Elvis Perlika's blog.}
+.theme {paperwhite} layout:{minimal}
 .htmloptions baseurl:{https://elvisperlika.github.io}
 
-.read {style.css}::css
+<!-- Vale yes solo mentre la home include l'anteprima di un post: lì il titolo del post diventa un h3 sotto "Blog". -->
+.var {preview} {no}
+
+.css
+    @import url("/theme.css");
