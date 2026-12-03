@@ -1,7 +1,7 @@
 .docname {Elvis Perlika}
 .include {setup.qd}
 
-.html {<script src="/home-toc.js" defer></script>}
+.html {<script src="/home-toc.js" defer></script><script src="/post-excerpt.js" defer></script>}
 
 .container classname:{site-header}
     # .docname
