@@ -332,10 +332,9 @@
 .site-header {
     display: flex !important;
     align-items: flex-end;
-    /* Con i 2rem sopra la pagina e lo spazio sotto il nome fa 42.5vh. */
-    min-height: calc(42.5vh - 5.5rem);
-    padding-bottom: 3.5rem;
-    margin: 0 0 3rem 0 !important;
+    /* Con i 2rem sopra la pagina fa 42.5vh, e il nome resta alla stessa altezza. */
+    min-height: calc(42.5vh - 2rem);
+    margin: 0 0 2rem 0 !important;
 }
 
 .quarkdown.quarkdown main .site-header h1 {
